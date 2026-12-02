@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Words — учись переводить</title>
+<style>
+:root{--bg:#f7f5ff;--ink:#211b35;--muted:#716b82;--purple:#6d4aff;--purple2:#8c72ff;--line:#e8e2f5;--card:#fff;--green:#16845b;--red:#c34b62;--yellow:#fff2c7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 22px}.top{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:22px;letter-spacing:-.8px;color:var(--purple)}.brand span{color:var(--ink)}.links{display:flex;gap:8px;flex-wrap:wrap}.navbtn,.ghost{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:12px;font-weight:700}.navbtn.active,.navbtn:hover{background:#eee9ff;color:var(--purple)}.score-pill{background:#f0ebff;color:var(--purple);padding:9px 13px;border-radius:99px;font-weight:800;white-space:nowrap}.hero{margin:30px 0 24px;padding:38px;border-radius:28px;background:radial-gradient(circle at 90% 10%,#a38dff 0,transparent 27%),linear-gradient(120deg,#342064,#6847dc);color:white;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.04;margin:8px 0 14px;letter-spacing:-1.8px}.hero p{color:#e5dcff;max-width:580px;margin:0 0 22px}.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:12px;font-weight:900;color:#d5caff}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 15px 12px #20104466)}.primary,.secondary{border:0;border-radius:14px;padding:12px 18px;font-weight:800}.primary{background:#fff;color:#5032c4}.secondary{background:var(--purple);color:#fff}.primary:hover,.secondary:hover{transform:translateY(-1px);filter:brightness(1.04)}.section{display:none;padding:8px 0 55px}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:24px 0 18px}.section-head h2{font-size:29px;letter-spacing:-.8px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile,.panel,.expression-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 7px 25px #33205b08}.tile{transition:.2s}.tile:hover{transform:translateY(-3px);box-shadow:0 12px 30px #33205b12}.tile .emoji{font-size:30px}.tile h3{margin:9px 0 4px}.tile p{margin:0;color:var(--muted);font-size:14px}.tile button{margin-top:14px}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.stat strong{display:block;font-size:25px;color:var(--purple)}.stat small{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.chip{border:1px solid var(--line);background:white;color:var(--muted);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:800}.chip.active{background:#eee9ff;color:var(--purple);border-color:#d7ccff}.search{width:100%;padding:12px 15px;border:1px solid var(--line);border-radius:13px;background:white;outline:none}.search:focus,input:focus{border-color:var(--purple)}.expression-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.expression-card{padding:17px}.tag{display:inline-block;background:#f0ebff;color:var(--purple);font-size:11px;font-weight:900;padding:4px 8px;border-radius:99px;margin-bottom:8px}.expression-card h3{margin:2px 0 4px;font-size:20px}.translation{font-weight:800;color:#3e315e}.explain{font-size:13px;color:var(--muted);margin:7px 0 0}.quizbox{max-width:760px;margin:20px auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 15px 40px #33205b0c}.quiztop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:800}.progress{height:8px;background:#eeeaf7;border-radius:99px;overflow:hidden;margin:13px 0 25px}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--purple),#b39fff);width:0;transition:.25s}.question{font-size:clamp(25px,4vw,35px);line-height:1.2;margin:10px 0}.subquestion{color:var(--muted);margin:0 0 20px}.options{display:grid;gap:10px}.option{width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:white;padding:14px 16px;color:var(--ink);font-weight:700}.option:hover{border-color:#b9aaff;background:#faf8ff}.option.selected{border:2px solid var(--purple);background:#f4f0ff;padding:13px 15px}.option.correct{border-color:#80c9a9;background:#edfff5}.option.wrong{border-color:#e6a0ad;background:#fff2f4}.feedback{padding:14px;border-radius:14px;margin-top:15px;font-size:14px}.feedback.good{background:#edfff5;color:#176b4c}.feedback.bad{background:#fff2f4;color:#9e344b}.quiz-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.hidden{display:none!important}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match-item{border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px;text-align:center;font-weight:700;min-height:65px}.match-item.selected{border:2px solid var(--purple);background:#f4f0ff}.match-item.matched{background:#edfff5;border-color:#8bc9aa;color:#176b4c}.theory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.theory-grid h3{margin:5px 0}.theory-grid p{color:var(--muted);margin:0}.progressbar{height:12px;background:#eeeaf7;border-radius:99px;overflow:hidden;margin:10px 0}.progressbar span{display:block;height:100%;background:linear-gradient(90deg,#6d4aff,#b39fff)}.badge-row{display:flex;gap:10px;flex-wrap:wrap}.achievement{border:1px solid var(--line);border-radius:15px;padding:12px 14px;background:white;min-width:145px}.achievement.locked{opacity:.45;filter:grayscale(1)}.achievement b{display:block}.footer{text-align:center;color:var(--muted);font-size:13px;padding:25px;border-top:1px solid var(--line)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#251b40;color:white;padding:12px 18px;border-radius:99px;box-shadow:0 8px 30px #0002;z-index:10;font-weight:700}.empty{text-align:center;color:var(--muted);padding:30px}.small{font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:27px}.hero-art{display:none}.grid{grid-template-columns:1fr 1fr}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.links{order:3;width:100%;overflow:auto}.score-pill{margin-left:auto}.expression-list,.theory-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:repeat(3,1fr)}.stat{padding:11px}.stat strong{font-size:21px}}
+@media(max-width:430px){.wrap{padding:0 14px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.match-grid{gap:8px}.match-item{font-size:13px;padding:10px 7px}.hero h1{font-size:37px}}
+
+/* Новая палитра по референсу; фон страницы остаётся белым */
+:root{
+  --bg:#ffffff;
+  --ink:#252544;
+  --muted:#6f7187;
+  --purple:#6b72a6;
+  --purple2:#35346d;
+  --line:#e7e6ef;
+  --card:#ffffff;
+  --green:#16845b;
+  --red:#c34b62;
+  --yellow:#fff4c8;
+}
+body{background:#fff;color:var(--ink)}
+.top{background:#ffffffed;border-bottom-color:var(--line)}
+.brand{color:#6b72a6}
+.brand span{color:#35346d}
+.navbtn.active,.navbtn:hover{background:#f0f0f8;color:#35346d}
+.score-pill,.tag{background:#f4f0d9;color:#62552f}
+.hero{
+  background:
+    radial-gradient(circle at 90% 10%,#e8bb68 0,transparent 27%),
+    linear-gradient(120deg,#35346d,#6b72a6);
+}
+.eyebrow{color:#ffedbd}
+.primary{background:#ffedbd;color:#35346d}
+.secondary{background:#35346d;color:#fff}
+.secondary:hover{background:#6b72a6}
+.chip.active{background:#f4f0d9;color:#35346d;border-color:#e8bb68}
+.search:focus,input:focus{border-color:#6b72a6}
+.option:hover{border-color:#aeb2d0;background:#f8f8fc}
+.option.selected,.match-item.selected{border-color:#6b72a6;background:#f0f0f8}
+.progress span,.progressbar span{background:linear-gradient(90deg,#6b72a6,#e8bb68)}
+.tile:hover{box-shadow:0 12px 30px #35346d16}
+.tile,.panel,.expression-card,.stat,.achievement{border-color:var(--line)}
+.footer{border-top-color:var(--line)}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <div class="brand">Beyond <span>Words.</span></div>
+  <nav class="links">
+    <button class="navbtn active" data-go="home">Главная</button>
+    <button class="navbtn" data-go="library">Библиотека</button>
+    <button class="navbtn" data-go="quiz">Викторина</button>
+    <button class="navbtn" data-go="match">Соедини пары</button>
+    <button class="navbtn" data-go="progress">Мой прогресс</button>
+  </nav>
+  <div class="score-pill">★ <span id="topScore">0</span> баллов</div>
+</div></header>
+<main class="wrap">
+<section class="section active" id="home">
+  <div class="hero"><div><div class="eyebrow">English · Culture · Context</div><h1>Перевод — это<br>больше, чем слова.</h1><p>Учись понимать идиомы, пословицы и выражения. Подбирай естественные русские аналоги и открывай секреты локализации.</p><button class="primary" data-go="quiz">Начать тренировку →</button></div><div class="hero-art">💬📚✨</div></div>
+  <div class="section-head"><div><h2>Выбери свой способ учиться</h2><div class="muted">Небольшие задания — большой прогресс</div></div></div>
+  <div class="grid">
+    <article class="tile"><div class="emoji">📖</div><h3>Библиотека выражений</h3><p>Изучай английские идиомы, пословицы и разговорные фразы с переводами и объяснениями.</p><button class="secondary" data-go="library">Открыть библиотеку</button></article>
+    <article class="tile"><div class="emoji">🎯</div><h3>Проверь себя</h3><p>Отвечай на вопросы, получай баллы и узнавай, почему один вариант звучит естественнее другого.</p><button class="secondary" data-go="quiz">Играть</button></article>
+    <article class="tile"><div class="emoji">🧩</div><h3>Соедини пары</h3><p>Найди подходящие русские аналоги для английских выражений.</p><button class="secondary" data-go="match">Начать игру</button></article>
+  </div>
+
+  <div class="section-head"><div><h2>Основы перевода</h2><div class="muted">Четыре понятия, которые помогут переводить лучше.</div></div></div>
+  <div class="theory-grid">
+    <article class="panel"><div class="emoji">🔤</div><h3>Дословный перевод</h3><p>Перевод каждого слова отдельно, без учёта устойчивого значения и ситуации. Например, «It's raining cats and dogs» дословно — «идёт дождь кошками и собаками», но смысл совсем другой.</p></article>
+    <article class="panel"><div class="emoji">🎭</div><h3>Адаптация</h3><p>Передача смысла с помощью выражения, которое естественно звучит на другом языке. «It's raining cats and dogs» можно передать как «льёт как из ведра».</p></article>
+    <article class="panel"><div class="emoji">🌍</div><h3>Локализация</h3><p>Адаптация материала не только к языку, но и к культуре, привычкам и ожиданиям аудитории. Она особенно важна в играх, приложениях, кино и рекламе.</p></article>
+    <article class="panel"><div class="emoji">🧠</div><h3>Контекст</h3><p>Окружение, ситуация и намерение говорящего. Одна фраза может быть шуткой, сарказмом или серьёзным высказыванием — перевод зависит от контекста.</p></article>
+  </div>
+  <div class="stat-row"><div class="stat"><strong id="homeScore">0</strong><small>Баллов набрано</small></div><div class="stat"><strong id="homeDone">0</strong><small>Заданий решено</small></div><div class="stat"><strong id="homeAccuracy">0%</strong><small>Точность ответов</small></div></div>
+</section>
+
+<section class="section" id="library">
+  <div class="section-head"><div><h2>Библиотека выражений</h2><div class="muted">Выбирай категорию или найди выражение через поиск.</div></div></div>
+  <input class="search" id="search" placeholder="🔎 Например: piece of cake или проще простого">
+  <div class="filters" id="filters"></div>
+  <div class="expression-list" id="expressionList"></div>
+</section>
+
+<section class="section" id="quiz">
+  <div class="section-head"><div><h2>Викторина</h2><div class="muted">Выбери наиболее естественный перевод.</div></div><button class="ghost" id="restartQuiz">↻ Начать заново</button></div>
+  <div class="quizbox">
+    <div class="quiztop"><span id="quizCount">Вопрос 1</span><span id="quizPoints">★ 0 баллов за игру</span></div>
+    <div class="progress"><span id="quizProgress"></span></div>
+    <div id="quizContent">
+      <div class="tag" id="quizCategory">ИДИОМЫ</div>
+      <h2 class="question" id="quizQuestion">It's a piece of cake.</h2>
+      <p class="subquestion">Как лучше всего передать смысл этого выражения на русском языке?</p>
+      <div class="options" id="quizOptions"></div>
+      <div class="feedback hidden" id="quizFeedback"></div>
+      <div class="quiz-actions"><span class="muted small" id="quizHint">Подумай о переносном значении.</span><button class="secondary" id="quizNext" disabled>Далее →</button></div>
+    </div>
+    <div id="quizEnd" class="hidden" style="text-align:center;padding:20px 0"><div style="font-size:48px">🏆</div><h2>Тренировка завершена!</h2><p class="muted" id="quizResult"></p><button class="secondary" id="playAgain">Ещё раз</button></div>
+  </div>
+</section>
+
+<section class="section" id="match">
+  <div class="section-head"><div><h2>Соедини пары</h2><div class="muted">Нажми на английское выражение, затем на его русский аналог.</div></div><button class="ghost" id="newMatch">↻ Новая игра</button></div>
+  <div class="panel" style="max-width:800px;margin:auto"><div class="quiztop"><span id="matchStatus">Найди 5 пар</span><span id="matchScore">0 / 5</span></div><div class="progress"><span id="matchProgress"></span></div><div class="match-grid"><div class="options" id="matchLeft"></div><div class="options" id="matchRight"></div></div><div class="feedback hidden" id="matchFeedback"></div></div>
+</section>
+
+<section class="section" id="progress">
+  <div class="section-head"><div><h2>Мой прогресс</h2><div class="muted">Результаты сохраняются в этом браузере.</div></div><button class="ghost" id="resetProgress">Сбросить прогресс</button></div>
+  <div class="stat-row"><div class="stat"><strong id="pScore">0</strong><small>Всего баллов</small></div><div class="stat"><strong id="pDone">0</strong><small>Ответов дано</small></div><div class="stat"><strong id="pAccuracy">0%</strong><small>Правильных ответов</small></div></div>
+  <div class="panel"><h3>Твой уровень: <span id="levelName">Новичок</span></h3><div class="progressbar"><span id="levelBar" style="width:0%"></span></div><div class="small muted" id="levelText">Набери 100 баллов, чтобы перейти на следующий уровень.</div></div>
+  <div class="section-head"><div><h2 style="font-size:23px">Достижения</h2></div></div>
+  <div class="badge-row" id="achievements"></div>
+</section>
+</main>
+<footer class="footer">Beyond Words · Учись переводить осмысленно</footer>
+<div id="toast" class="toast hidden"></div>
+<script>
+const expressions = [
+{en:"It's raining cats and dogs",ru:"Льёт как из ведра",cat:"Идиомы",note:"Так говорят о очень сильном дожде. Дословный перевод звучит нелепо и не передаёт смысл."},
+{en:"Piece of cake",ru:"Проще простого",cat:"Идиомы",note:"Так называют очень лёгкое дело. Буквально — «кусок торта»."},
+{en:"Break a leg!",ru:"Ни пуха ни пера!",cat:"Идиомы",note:"Пожелание удачи, часто перед выступлением. В английском используется необычная формулировка."},
+{en:"Spill the beans",ru:"Проболтаться / раскрыть секрет",cat:"Идиомы",note:"Означает случайно или намеренно рассказать тайну."},
+{en:"Once in a blue moon",ru:"Очень редко / раз в сто лет",cat:"Идиомы",note:"О событии, которое происходит крайне редко."},
+{en:"Under the weather",ru:"Плохо себя чувствовать",cat:"Идиомы",note:"Разговорный способ сказать, что человек нездоров или чувствует себя неважно."},
+{en:"Hit the nail on the head",ru:"Попасть в точку",cat:"Идиомы",note:"Точно определить суть проблемы или сказать что-то совершенно верное."},
+{en:"Cost an arm and a leg",ru:"Стоить целое состояние",cat:"Идиомы",note:"О чём-то очень дорогом. Не переводим части тела буквально."},
+{en:"When pigs fly",ru:"После дождичка в четверг / никогда",cat:"Идиомы",note:"Шутливое обозначение чего-то практически невозможного."},
+{en:"Get cold feet",ru:"Струсить / испугаться в последний момент",cat:"Идиомы",note:"Так говорят, когда человек теряет решимость перед важным событием."},
+{en:"Let the cat out of the bag",ru:"Выдать секрет",cat:"Идиомы",note:"Раскрыть то, что должно было остаться тайной."},
+{en:"A blessing in disguise",ru:"Нет худа без добра",cat:"Идиомы",note:"Сначала неприятное событие в итоге оказывается полезным."},
+{en:"The early bird catches the worm",ru:"Кто рано встаёт, тому Бог подаёт",cat:"Пословицы",note:"Тот, кто действует раньше других, получает преимущество."},
+{en:"Better late than never",ru:"Лучше поздно, чем никогда",cat:"Пословицы",note:"Лучше сделать что-то с опозданием, чем не сделать совсем."},
+{en:"Actions speak louder than words",ru:"Не по словам судят, а по делам",cat:"Пословицы",note:"Поступки лучше показывают намерения человека, чем обещания."},
+{en:"Don't count your chickens before they hatch",ru:"Цыплят по осени считают",cat:"Пословицы",note:"Не стоит заранее радоваться результату, который ещё не получен."},
+{en:"Two heads are better than one",ru:"Одна голова хорошо, а две лучше",cat:"Пословицы",note:"Вместе люди могут найти решение быстрее и лучше."},
+{en:"Every cloud has a silver lining",ru:"Нет худа без добра",cat:"Пословицы",note:"Даже в неприятной ситуации может найтись что-то хорошее."},
+{en:"Practice makes perfect",ru:"Повторение — мать учения",cat:"Пословицы",note:"Регулярная практика помогает достичь мастерства."},
+{en:"Don't judge a book by its cover",ru:"Не суди о книге по обложке",cat:"Пословицы",note:"Не делай выводов о человеке или вещи только по внешности."},
+{en:"No way!",ru:"Да ладно! / Не может быть!",cat:"Сленг",note:"Разговорная реакция на удивление или недоверие. Точный вариант зависит от интонации."},
+{en:"My bad",ru:"Моя вина / Это я напортачил",cat:"Сленг",note:"Неформальное признание собственной ошибки."},
+{en:"To be fair",ru:"Если быть справедливым",cat:"Сленг",note:"Используется, когда говорящий хочет добавить сбалансированную оценку."},
+{en:"I'm broke",ru:"У меня совсем нет денег",cat:"Сленг",note:"Разговорное выражение о нехватке денег, а не о том, что человек сломан."},
+{en:"That rings a bell",ru:"Что-то знакомое",cat:"Идиомы",note:"Говорят, когда что-то кажется знакомым, но вспомнить подробности трудно."},
+{en:"Keep an eye on it",ru:"Присматривать за этим",cat:"Идиомы",note:"Следить за чем-либо или кем-либо."},
+{en:"It's not my cup of tea",ru:"Это не моё / Мне это не по душе",cat:"Идиомы",note:"Вежливый способ сказать, что что-то не нравится или не подходит."},
+{en:"On the same page",ru:"Быть на одной волне / одинаково понимать ситуацию",cat:"Идиомы",note:"Люди одинаково понимают план, вопрос или договорённость."},
+{en:"So far, so good",ru:"Пока всё хорошо",cat:"Разговорные фразы",note:"Промежуточная оценка: до этого момента всё идёт нормально."},
+{en:"Long time no see!",ru:"Сколько лет, сколько зим!",cat:"Разговорные фразы",note:"Неформальное приветствие при встрече после долгой разлуки."},
+{en:"Hang in there!",ru:"Держись! / Не сдавайся!",cat:"Разговорные фразы",note:"Поддержка человеку, которому сейчас трудно."},
+{en:"I'm all ears",ru:"Я весь внимание",cat:"Идиомы",note:"Означает, что человек готов внимательно слушать."},
+{en:"It's up to you",ru:"Решать тебе",cat:"Разговорные фразы",note:"Выбор или решение остаётся за собеседником."},
+{en:"No pain, no gain",ru:"Без труда не вытащишь и рыбку из пруда",cat:"Пословицы",note:"Чтобы добиться результата, нужно приложить усилия."},
+{en:"The apple doesn't fall far from the tree",ru:"Яблоко от яблони недалеко падает",cat:"Пословицы",note:"Дети часто похожи на родителей привычками или характером."},
+{en:"Rome wasn't built in a day",ru:"Москва не сразу строилась",cat:"Пословицы",note:"Большие дела требуют времени и терпения."},
+{en:"Better safe than sorry",ru:"Бережёного Бог бережёт",cat:"Пословицы",note:"Лучше заранее проявить осторожность, чем потом сожалеть."},
+{en:"Easy come, easy go",ru:"Легко пришло — легко ушло",cat:"Пословицы",note:"То, что досталось легко, может так же легко исчезнуть."},
+{en:"You nailed it!",ru:"Ты справился на отлично! / Попал в точку!",cat:"Разговорные фразы",note:"Похвала за отлично выполненную задачу."}
+];
+const categories=["Все","Идиомы","Пословицы","Сленг","Разговорные фразы"];
+let state=loadState();
+function loadState(){try{return JSON.parse(localStorage.getItem("bw_state"))||{score:0,done:0,correct:0,seen:0}}catch(e){return{score:0,done:0,correct:0,seen:0}}}
+function saveState(){localStorage.setItem("bw_state",JSON.stringify(state));updateStats()}
+function updateStats(){
+ const acc=state.done?Math.round(state.correct/state.done*100):0;
+ ["topScore","homeScore","pScore"].forEach(id=>document.getElementById(id).textContent=state.score);
+ ["homeDone","pDone"].forEach(id=>document.getElementById(id).textContent=state.done);
+ ["homeAccuracy","pAccuracy"].forEach(id=>document.getElementById(id).textContent=acc+"%");
+ const levels=[["Новичок",0,100],["Знаток выражений",100,250],["Мастер перевода",250,500],["Гуру локализации",500,1000]];
+ let lv=levels[0];for(const l of levels)if(state.score>=l[1])lv=l;
+ document.getElementById("levelName").textContent=lv[0];
+ const next=levels[levels.indexOf(lv)+1];let pct=next?Math.min(100,(state.score-lv[1])/(next[1]-lv[1])*100):100;
+ document.getElementById("levelBar").style.width=pct+"%";
+ document.getElementById("levelText").textContent=next?`До уровня «${next[0]}» осталось ${next[1]-state.score} баллов.`:"Ты достиг высшего уровня!";
+ const ach=[["🌱","Первый шаг",state.done>=1],["🎯","Пять ответов",state.done>=5],["🔥","Десять ответов",state.done>=10],["🏅","Сто баллов",state.score>=100],["🧠","Знаток",acc>=80&&state.done>=5]];
+ document.getElementById("achievements").innerHTML=ach.map(a=>`<div class="achievement ${a[2]?"":"locked"}"><div style="font-size:25px">${a[0]}</div><b>${a[1]}</b><small class="muted">${a[2]?"Получено":"Пока закрыто"}</small></div>`).join("");
+}
+function go(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.go===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="progress")updateStats()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+let activeCat="Все";
+function renderFilters(){document.getElementById("filters").innerHTML=categories.map(c=>`<button class="chip ${c===activeCat?"active":""}" data-cat="${c}">${c}</button>`).join("")}
+function renderLibrary(){renderFilters();const q=document.getElementById("search").value.toLowerCase();const items=expressions.filter(x=>(activeCat==="Все"||x.cat===activeCat)&&(!q||(x.en+" "+x.ru+" "+x.note).toLowerCase().includes(q)));document.getElementById("expressionList").innerHTML=items.length?items.map(x=>`<article class="expression-card"><span class="tag">${x.cat}</span><h3>${x.en}</h3><div class="translation">${x.ru}</div><p class="explain">${x.note}</p></article>`).join(""):`<div class="empty">Ничего не найдено. Попробуй другой запрос.</div>`}
+document.getElementById("filters").addEventListener("click",e=>{if(e.target.dataset.cat){activeCat=e.target.dataset.cat;renderLibrary()}});
+document.getElementById("search").addEventListener("input",renderLibrary);
+let quiz=[],qi=0,qscore=0,selected=-1,answered=false;
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startQuiz(){quiz=shuffle(expressions).slice(0,10);qi=0;qscore=0;document.getElementById("quizContent").classList.remove("hidden");document.getElementById("quizEnd").classList.add("hidden");renderQuestion()}
+function renderQuestion(){
+ selected=-1;answered=false;const x=quiz[qi];document.getElementById("quizCount").textContent=`Вопрос ${qi+1} из ${quiz.length}`;document.getElementById("quizPoints").textContent=`★ ${qscore} баллов за игру`;document.getElementById("quizProgress").style.width=(qi/quiz.length*100)+"%";document.getElementById("quizCategory").textContent=x.cat.toUpperCase();document.getElementById("quizQuestion").textContent=x.en;document.getElementById("quizFeedback").className="feedback hidden";document.getElementById("quizNext").disabled=true;document.getElementById("quizNext").textContent=qi===quiz.length-1?"Результат":"Далее →";
+ const wrong=shuffle(expressions.filter(y=>y!==x)).slice(0,3);const opts=shuffle([x,...wrong]);document.getElementById("quizOptions").innerHTML=opts.map((o,i)=>`<button class="option" data-answer="${i}">${o.ru}</button>`).join("");document.getElementById("quizOptions").dataset.correct=opts.indexOf(x);
+}
+document.getElementById("quizOptions").addEventListener("click",e=>{const b=e.target.closest("[data-answer]");if(!b||answered)return;answered=true;selected=+b.dataset.answer;const correct=selected===+document.getElementById("quizOptions").dataset.correct;document.querySelectorAll(".option").forEach((o,i)=>{o.disabled=true;if(i===+document.getElementById("quizOptions").dataset.correct)o.classList.add("correct");if(i===selected&&!correct)o.classList.add("wrong")});const x=quiz[qi];const fb=document.getElementById("quizFeedback");fb.className="feedback "+(correct?"good":"bad");fb.innerHTML=`<b>${correct?"Отлично! +10 баллов":"Почти!"}</b><br>${x.note}<br><b>Подходящий перевод:</b> ${x.ru}.`;document.getElementById("quizNext").disabled=false;document.getElementById("quizHint").textContent=correct?"Так держать!":"Запомни объяснение — оно поможет в следующий раз.";if(correct){qscore+=10;state.score+=10;state.correct++}state.done++;saveState();document.getElementById("quizPoints").textContent=`★ ${qscore} баллов за игру`});
+function nextQuestion(){qi++;if(qi>=quiz.length){document.getElementById("quizContent").classList.add("hidden");document.getElementById("quizEnd").classList.remove("hidden");document.getElementById("quizProgress").style.width="100%";document.getElementById("quizResult").textContent=`Ты набрал(а) ${qscore} баллов из 100. Всего правильных ответов в этой тренировке: ${qscore/10} из 10.`;return}renderQuestion()}
+document.getElementById("quizNext").addEventListener("click",nextQuestion);document.getElementById("restartQuiz").addEventListener("click",startQuiz);document.getElementById("playAgain").addEventListener("click",startQuiz);
+let matchPairs=[],leftPick=null,matched=0;
+function startMatch(){matchPairs=shuffle(expressions).slice(0,5);leftPick=null;matched=0;const left=shuffle(matchPairs);const right=shuffle(matchPairs);document.getElementById("matchLeft").innerHTML=left.map((x,i)=>`<button class="match-item" data-side="l" data-id="${expressions.indexOf(x)}">${x.en}</button>`).join("");document.getElementById("matchRight").innerHTML=right.map((x,i)=>`<button class="match-item" data-side="r" data-id="${expressions.indexOf(x)}">${x.ru}</button>`).join("");document.getElementById("matchStatus").textContent="Найди 5 пар";document.getElementById("matchScore").textContent="0 / 5";document.getElementById("matchProgress").style.width="0%";document.getElementById("matchFeedback").className="feedback hidden"}
+document.querySelector(".match-grid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b||b.classList.contains("matched"))return;if(b.dataset.side==="l"){document.querySelectorAll('[data-side="l"]').forEach(x=>x.classList.remove("selected"));leftPick=b.dataset.id;b.classList.add("selected");return}if(leftPick===null){document.getElementById("matchFeedback").className="feedback bad";document.getElementById("matchFeedback").textContent="Сначала выбери английское выражение.";return}const left=document.querySelector(`[data-side="l"][data-id="${leftPick}"]`);if(leftPick===b.dataset.id){left.classList.remove("selected");left.classList.add("matched");b.classList.add("matched");matched++;state.score+=5;state.correct++;state.done++;saveState();document.getElementById("matchFeedback").className="feedback good";document.getElementById("matchFeedback").textContent="Верно! +5 баллов. Отличная работа!";document.getElementById("matchScore").textContent=`${matched} / 5`;document.getElementById("matchProgress").style.width=(matched*20)+"%";if(matched===5){document.getElementById("matchStatus").textContent="Все пары найдены!";document.getElementById("matchFeedback").textContent="Победа! Ты получил(а) 25 баллов. Сыграй ещё раз, чтобы потренироваться."}}else{left.classList.remove("selected");leftPick=null;document.getElementById("matchFeedback").className="feedback bad";document.getElementById("matchFeedback").textContent="Не совпадает. Попробуй ещё раз."}});
+document.getElementById("newMatch").addEventListener("click",startMatch);
+document.getElementById("resetProgress").addEventListener("click",()=>{if(confirm("Точно сбросить все баллы и достижения?")){state={score:0,done:0,correct:0,seen:0};saveState();updateStats()}});
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),1800)}
+renderLibrary();startQuiz();startMatch();updateStats();
+</script>
+</body></html>
